@@ -241,11 +241,6 @@ static void roundrect(int x,int y,int w,int h,int r,uint32_t c) {
     circle(x+r,y+h-r,r,r,c);
     circle(x+w-r,y+h-r,r,r,c);
 }
-static uint32_t mix(uint32_t a,uint32_t b,int t,int steps){
-    int ar=(int)((a>>16)&255),ag=(int)((a>>8)&255),ab=(int)(a&255);
-    int br=(int)((b>>16)&255),bg=(int)((b>>8)&255),bb=(int)(b&255);
-    return (uint32_t)((ar+(br-ar)*t/steps)<<16)| (uint32_t)((ag+(bg-ag)*t/steps)<<8)| (uint32_t)(ab+(bb-ab)*t/steps);
-}
 
 static void wallpaper(void){
     /* Original, flat-colour landscape: restrained charcoal, stone and fox-rust. */
