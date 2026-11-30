@@ -47,7 +47,7 @@ try {
   await page.locator('#terminal-input').fill('help');
   await page.locator('#terminal-input').press('Enter');
   if (!(await page.locator('#terminal-content').innerText()).includes('Preview commands: help')) throw new Error('Terminal help command failed');
-  await page.locator('[data-open="finder"]').first().click();
+  await page.locator('.dock [data-open="finder"]').click();
   await page.locator('[data-folder="Applications"]').click();
   if (!(await page.locator('#file-grid').innerText()).includes('Terminal')) throw new Error('Finder Applications listing failed');
   if (errors.length) throw new Error('Browser errors: ' + errors.join('; '));
