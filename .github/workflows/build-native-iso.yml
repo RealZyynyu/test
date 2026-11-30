@@ -69,38 +69,90 @@ jobs:
           test -s _builder/template.iso
           mv _builder/template.iso nova-os-native-x86_64.iso
           sha256sum nova-os-native-x86_64.iso > nova-os-native-x86_64.iso.sha256
-      - name: VM boot screenshot (optional)
+      - name: QEMU desktop screen capture suite
         continue-on-error: true
         run: |
           sudo apt-get install -y qemu-system-x86 python3-pil
+          mkdir -p vulpes-screenshots
           qemu-system-x86_64 -m 512 -vga std -cdrom nova-os-native-x86_64.iso \
-            -boot d -display none -monitor unix:/tmp/nova-qemu.sock,server,nowait \
+            -boot d -display none -monitor unix:/tmp/vulpes-qemu.sock,server,nowait \
             -no-reboot &
           emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
           sleep 12
           python3 - <<'PY'
           import os, socket, time
-          sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
-          sock.connect("/tmp/nova-qemu.sock")
+          from PIL import Image
+
+          sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+          sock.connect("/tmp/vulpes-qemu.sock")
           sock.settimeout(2)
           try:
               sock.recv(2048)
           except socket.timeout:
               pass
-          sock.sendall(b"screendump /tmp/nova-os-preview.ppm\n")
-          for i in range(24):
-              if os.path.exists("/tmp/nova-os-preview.ppm") and os.path.getsize("/tmp/nova-os-preview.ppm")>1000:
-                  break
-              time.sleep(.3)
-          else:
-              raise RuntimeError("QEMU did not produce a preview")
-          from PIL import Image
-          img=Image.open("/tmp/nova-os-preview.ppm")
-          img.save("nova-os-native-preview.png")
-          print("Saved screenshot:",img.size)
-          sock.sendall(b"quit\n")
+
+          def command(value):
+              sock.sendall((value + "\\n").encode())
+              time.sleep(0.35)
+              try:
+                  return sock.recv(4096).decode(errors="replace")
+              except socket.timeout:
+                  return ""
+
+          def capture(name):
+              path = f"/tmp/{name}.ppm"
+              try:
+                  os.unlink(path)
+              except FileNotFoundError:
+                  pass
+              command(f"screendump {path}")
+              for _ in range(30):
+                  if os.path.exists(path) and os.path.getsize(path) > 1000:
+                      image = Image.open(path).convert("RGB")
+                      image.save(f"vulpes-screenshots/{name}.png")
+                      print(f"Captured {name}: {image.size}")
+                      return
+                  time.sleep(0.2)
+              raise RuntimeError(f"Screenshot missing: {name}")
+
+          # Capture each built-in app through the guest keyboard interface.
+          for key, name in [
+              ("1", "01-welcome"),
+              ("2", "02-finder"),
+              ("3", "03-notes"),
+              ("4", "04-arcade"),
+              ("5", "05-settings-light"),
+          ]:
+              command(f"sendkey {key}")
+              time.sleep(0.7)
+              capture(name)
+
+          # Exercise the Settings theme toggle and capture its alternate state.
+          command("sendkey t")
+          time.sleep(0.7)
+          capture("06-settings-dark")
+          command("sendkey t")
+          time.sleep(0.5)
+
+          command("sendkey 6")
+          time.sleep(0.7)
+          capture("07-about")
+          command("sendkey 7")
+          time.sleep(0.7)
+          capture("08-terminal")
+          sock.sendall(b"quit\\n")
+          sock.close()
           PY
-          kill "$emulator_pid" 2>/dev/null || true
+      - name: Upload VULPES OS screen captures
+        if: ${{ hashFiles('vulpes-screenshots/*.png') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulpes-os-screen-captures
+          path: vulpes-screenshots/*.png
+          if-no-files-found: error
+          retention-days: 7
+
       - name: QEMU serial boot smoke test
         run: |
           # Require actual kernel entry and RAM filesystem initialization.
