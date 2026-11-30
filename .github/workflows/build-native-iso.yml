@@ -1,5 +1,8 @@
 name: NOVA Final ISO (manual only)
 on:
+  push:
+    branches:
+      - nova-os-native
   workflow_dispatch:
     inputs:
       final_release:
