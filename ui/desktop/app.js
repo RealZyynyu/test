@@ -55,14 +55,14 @@
       document.getElementById('folder-name').textContent = button.dataset.folder;
       const grid = document.getElementById('file-grid');
       const names = button.dataset.folder === 'Applications'
-        ? ['Finder', 'Notes', 'Arcade', 'Settings', 'About', 'Terminal']
+        ? ['Finder', 'Notes', 'Arcade', 'Settings', 'About', 'Credits', 'Terminal']
         : button.dataset.folder === 'Downloads' ? ['No downloads yet'] : ['Applications', 'Getting Started', 'Documents', 'Downloads'];
       grid.replaceChildren(...names.map((name) => {
         const item = document.createElement('button');
         item.className = 'file-item';
         item.innerHTML = '<span class="file-icon ' + (name === 'Getting Started' ? 'doc' : 'folder') + '">' + (name === 'Getting Started' ? '▤' : '▰') + '</span><span></span>';
         item.lastElementChild.textContent = name;
-        if (['Finder','Notes','Arcade','Settings','About','Terminal'].includes(name)) item.addEventListener('dblclick', () => activate(name.toLowerCase()));
+        if (['Finder','Notes','Arcade','Settings','About','Credits','Terminal'].includes(name)) item.addEventListener('dblclick', () => activate(name.toLowerCase()));
         return item;
       }));
     });
