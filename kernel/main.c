@@ -207,6 +207,29 @@ static void circle(int cx,int cy,int rx,int ry,uint32_t color) {
         }
     }
 }
+
+/* Flat-filled triangle primitive for the desktop's hand-drawn geometric art.
+   Half-open edge tests avoid double-counting shared vertices. */
+static void triangle(int x1,int y1,int x2,int y2,int x3,int y3,uint32_t color) {
+    int min_y=y1<y2?(y1<y3?y1:y3):(y2<y3?y2:y3);
+    int max_y=y1>y2?(y1>y3?y1:y3):(y2>y3?y2:y3);
+    int vx[3]={x1,x2,x3},vy[3]={y1,y2,y3};
+    for(int y=min_y;y<max_y;y++) {
+        int intersections[3],count=0;
+        for(int e=0;e<3;e++) {
+            int n=(e+1)%3;
+            int lo=vy[e]<vy[n]?vy[e]:vy[n];
+            int hi=vy[e]>vy[n]?vy[e]:vy[n];
+            if(y<lo||y>=hi)continue;
+            intersections[count++]=vx[e]+(int)((int64_t)(vx[n]-vx[e])*(y-vy[e])/(vy[n]-vy[e]));
+        }
+        if(count<2)continue;
+        if(intersections[0]>intersections[1]) {
+            int swap=intersections[0];intersections[0]=intersections[1];intersections[1]=swap;
+        }
+        rect(intersections[0],y,intersections[1]-intersections[0]+1,1,color);
+    }
+}
 static void roundrect(int x,int y,int w,int h,int r,uint32_t c) {
     if(r<=0){rect(x,y,w,h,c);return;}
     if(r>w/2)r=w/2;if(r>h/2)r=h/2;
@@ -225,29 +248,23 @@ static uint32_t mix(uint32_t a,uint32_t b,int t,int steps){
 }
 
 static void wallpaper(void){
-    /* Original soft blue-violet abstract desktop artwork. */
-    const uint32_t sky=0xDCEBFF;
-    const uint32_t lower=0x7186D0;
-    for(int y=0;y<800;y+=2)
-        rect(0,y,1280,2,mix(sky,lower,y,800));
+    /* Original, flat-colour landscape: restrained charcoal, stone and fox-rust. */
+    rect(0,0,1280,800,0x252B2D);
+    circle(1000,245,142,142,0xC8794F);
 
-    /* Broad overlapping forms create a calm, macOS-like layered backdrop. */
-    circle(940,205,690,340,0xC4D8FA);
-    circle(1110,275,560,285,0xAAB8F0);
-    circle(1030,390,465,245,0x7D86D6);
-    circle(710,490,650,260,0x9AA9E7);
-    circle(355,540,520,250,0xC4C9F4);
-    circle(1000,690,850,310,0x596FB9);
-    circle(530,790,720,250,0x7185CD);
+    /* Angular ridgelines keep the desktop quiet and give windows clear contrast. */
+    triangle(0,565,330,330,690,565,0x46534F);
+    triangle(420,590,875,350,1280,590,0x626E62);
+    triangle(0,650,390,475,790,650,0x35413D);
+    triangle(560,650,1010,455,1280,600,0x3B4842);
+    rect(0,650,1280,150,0x252B2D);
 
-    /* Restrained highlights add depth without competing with app windows. */
-    circle(1010,160,245,120,0xE4EDFF);
-    circle(260,325,190,90,0xD7E2FC);
-    for(int i=0;i<34;i++){
-        int sx=(i*197+53)%1280;
-        int sy=(i*113+29)%660;
-        if(i%4==0)circle(sx,sy,2,2,0xEAF0FF);
-    }
+    /* A small fox mark sits in the landscape rather than repeating app-like tiles. */
+    triangle(1010,625,1052,548,1092,625,0xD98A5A);
+    triangle(1090,625,1132,548,1174,625,0xD98A5A);
+    triangle(1020,603,1164,603,1092,704,0xD98A5A);
+    triangle(1040,616,1092,654,1144,616,0xE8DCC8);
+    triangle(1067,661,1092,680,1117,661,0x252B2D);
 }
 static void alpha_rect(int x,int y,int w,int h,uint32_t rgb,int a){
     if(a<=0)return; if(a>=255){rect(x,y,w,h,rgb);return;}
