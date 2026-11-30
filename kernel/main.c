@@ -292,9 +292,9 @@ static void bar(void){
     /* Compact macOS-inspired menu bar with VULPES identity. */
     alpha_rect(0,0,1280,36,night?0x101426:0xFFFFFF,night?226:208);
     rect(0,36,1280,1,night?0x3B4268:0xDDE3F0);
-    roundrect(20,6,24,24,8,night?0x7465C8:0x526FC0);
-    circle(32,18,8,8,0xE8E9FF);
-    text(27,12,"V",2,0x514B91);
+    roundrect(20,6,24,24,8,night?0x8E533B:0xC8794F);
+    circle(32,18,8,8,0xF5EBDD);
+    text(27,12,"V",2,0x70412E);
     text(54,13,"VULPES",2,night?0xF0F1FF:0x283858);
     rect(111,10,1,17,night?0x4A5277:0xDCE2EF);
     text(127,13,screen==1?"Finder":apps[screen],2,night?0xD5DDF6:0x53627E);
@@ -314,15 +314,15 @@ static void bar(void){
 
 
 static void appicon(int x,int y,int i,int selected){
-    static const uint32_t cols[]={0x607FC8,0x477FAF,0xB18B54,0x7568B7,0x647A9E,0x566FAD,0x3D465B};
+    static const uint32_t cols[]={0xC8794F,0x477FAF,0xB18B54,0x7568B7,0x647A9E,0x566FAD,0x3D465B};
     int w=58;
     /* Unified indigo tile language; app glyphs remain individually recognizable. */
     roundrect(x+2,y+5,w,w,14,night?0x141A30:0x8995B3);
     roundrect(x,y,w,w,14,night?0x343B62:0xD8E0F0);
     roundrect(x+1,y+1,w-2,w-2,13,cols[i]);
     if(i==0){
-        circle(x+29,y+28,20,20,0xEDF2FF);
-        text(x+23,y+18,"N",3,0x596DB5);
+        circle(x+29,y+28,20,20,0xF5EBDD);
+        text(x+23,y+18,"V",3,0x70412E);
     }else if(i==1){
         roundrect(x+9,y+9,40,40,9,0xF0F5FF);
         rect(x+9,y+9,20,40,0xA6D1F2);
@@ -486,9 +486,9 @@ static void app_content(void){
         text(402,197,"Welcome back.",3,fg);
         text(405,240,"Your personal workspace. Built from scratch.",1,secondary);
         roundrect(395,272,670,131,19,night?0x39547E:0xDBE9FC);
-        roundrect(418,294,65,65,14,0x6090E6);
-        circle(450,325,21,21,0xE8F2FF);
-        text(443,314,"V",3,0x648ECA);
+        roundrect(418,294,65,65,14,0xC8794F);
+        circle(450,325,21,21,0xF5EBDD);
+        text(443,314,"V",3,0x70412E);
         text(507,299,"VULPES OS",3,night?0xFFFFFF:0x2D4F9A);
         text(510,354,"Simple desktop. Safety first. Gaming later.",1,night?0xD2DFF9:0x637BA4);
         roundrect(396,421,321,139,16,pale);
@@ -550,9 +550,9 @@ static void app_content(void){
         text(398,191,"ABOUT VULPES OS",2,fg);
         text(399,230,"VULPES OS 0.1  -  INDEPENDENT OS PROJECT",1,secondary);
         roundrect(396,260,673,327,17,pale);
-        roundrect(422,293,74,74,17,0x5B8BE0);
-        circle(459,330,24,24,0xE5F0FE);
-        text(449,318,"V",4,0x5787CB);
+        roundrect(422,293,74,74,17,0xC8794F);
+        circle(459,330,24,24,0xF5EBDD);
+        text(449,318,"V",4,0x70412E);
         text(519,297,"VULPES OS",3,fg);
         text(522,352,"NATIVE DEVELOPMENT  -  X86-64",1,secondary);
         rect(423,403,613,1,night?0x53617B:0xD6DEED);
