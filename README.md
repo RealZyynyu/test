@@ -1,8 +1,9 @@
-# NOVA OS Native — ongoing development (no new ISO until final)
+# VULPES OS Native — ongoing development (no new ISO until final)
 
-**NOVA OS** is an independent freestanding x86-64 C/assembly kernel, not
+**VULPES OS** is an independent freestanding x86-64 C/assembly kernel, not
 Debian/Linux, Windows or a browser app. It boots via Limine and draws its own
-macOS-inspired desktop.
+macOS-inspired desktop. Its visual identity uses a restrained, professional
+fox-inspired mark and charcoal, cream and orange accents.
 
 ## What NOVA should become
 
