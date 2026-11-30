@@ -15,3 +15,17 @@ html[data-theme=dark]{color-scheme:dark;--text:#f2f2f5;--muted:#a0a3ad;--surface
 html[data-reduced-transparency=true] .menubar,html[data-reduced-transparency=true] .dock,html[data-reduced-transparency=true] .window{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface-solid)}html[data-reduced-transparency=true] .dock{background:var(--surface-solid)}
 @media(max-width:720px){.menu-left{gap:10px}.menu-left>span:nth-of-type(n+4){display:none}.window{width:calc(100vw - 20px);height:calc(100% - 10px);border-radius:10px}.sidebar{width:155px}.settings-sidebar{width:190px}.settings-main{padding:24px 18px}.appearance-choice{width:120px}.game-grid{grid-template-columns:1fr 1fr}.game-art{height:100px}.dock{gap:3px;max-width:calc(100vw - 16px)}.dock-app{width:42px;height:46px}.dock-glyph{width:38px;height:38px;font-size:25px}.dock-divider{margin:0 1px 4px}.welcome-content h1{font-size:32px}.welcome-content{padding:28px 20px 20px}}@media(max-width:480px){.menu-left>span:not(.brand-mark):not(.menu-active){display:none}.menu-right{gap:9px}.sidebar{width:132px}.settings-sidebar{width:148px}.settings-profile small{display:none}.settings-main{padding:20px 12px}.appearance-options{gap:8px}.appearance-choice{width:calc(50% - 4px)}.appearance-preview{height:70px}.notes-list{width:140px}.note-editor{padding:20px 16px}.file-grid{padding:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.dock-app{width:35px}.dock-glyph{width:32px;height:32px;font-size:21px}.dock{padding:6px 6px 8px}.desktop-note{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Desktop polish: closer macOS-style Dock spacing and focus behaviour. */
+.dock{gap:5px;padding:8px 11px 10px;border-radius:18px;background:rgba(242,244,249,.58);border-color:rgba(255,255,255,.58);box-shadow:0 12px 38px rgba(18,24,36,.22),inset 0 1px 0 rgba(255,255,255,.48)}
+html[data-theme=dark] .dock{background:rgba(35,37,44,.64);border-color:rgba(255,255,255,.16)}
+.dock-app{transform-origin:50% 100%;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s ease}
+.dock-app:hover{transform:translateY(-9px) scale(1.16);background:transparent}
+.dock:has(.dock-app:hover) .dock-app:not(:hover){transform:translateY(-2px) scale(1.035)}
+.dock-app:hover .dock-glyph{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 12px rgba(0,0,0,.2)}
+.dock-app i{bottom:-6px}
+.menubar{background:rgba(246,247,250,.66);border-bottom:1px solid rgba(255,255,255,.3);box-shadow:0 1px 8px rgba(20,25,38,.04)}
+html[data-theme=dark] .menubar{background:rgba(29,31,37,.68);color:#f3f3f5;border-bottom-color:rgba(255,255,255,.08)}
+.window{border-radius:13px;border-color:rgba(255,255,255,.58)}
+html[data-theme=dark] .window{border-color:rgba(255,255,255,.13)}
+.titlebar{height:48px;min-height:48px}
+@media(max-width:720px){.dock:has(.dock-app:hover) .dock-app:not(:hover){transform:none}.dock-app:hover{transform:translateY(-5px) scale(1.06)}}
