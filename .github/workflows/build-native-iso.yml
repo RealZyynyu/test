@@ -93,7 +93,7 @@ jobs:
               pass
 
           def command(value):
-              sock.sendall((value + "\\n").encode())
+              sock.sendall((value + "\n").encode())
               time.sleep(0.35)
               try:
                   return sock.recv(4096).decode(errors="replace")
@@ -141,7 +141,7 @@ jobs:
           command("sendkey 7")
           time.sleep(0.7)
           capture("08-terminal")
-          sock.sendall(b"quit\\n")
+          sock.sendall(b"quit\n")
           sock.close()
           PY
       - name: Upload VULPES OS screen captures
