@@ -124,6 +124,9 @@ jobs:
               ("4", "04-arcade"),
               ("5", "05-settings-light"),
           ]:
+              # Escape always returns to Welcome, including from Notes and Terminal,
+              # where number keys are reserved for text/command input.
+              command("sendkey esc")
               command(f"sendkey {key}")
               time.sleep(0.7)
               capture(name)
@@ -135,9 +138,11 @@ jobs:
           command("sendkey t")
           time.sleep(0.5)
 
+          command("sendkey esc")
           command("sendkey 6")
           time.sleep(0.7)
           capture("07-about")
+          command("sendkey esc")
           command("sendkey 7")
           time.sleep(0.7)
           capture("08-terminal")
