@@ -285,15 +285,13 @@ jobs:
             -fsanitize=undefined -fno-sanitize-recover=all \
             tests/test_fat16.c -o /tmp/nova-test-fat16-ubsan
           /tmp/nova-test-fat16-ubsan
-      - name: Verify final ISO still needs manual approval
+      - name: Verify test builds cannot publish an ISO
         run: |
           grep -q 'workflow_dispatch:' .github/workflows/build-native-iso.yml
           grep -q 'final_release:' .github/workflows/build-native-iso.yml
-          if grep -Eq '^  push:' .github/workflows/build-native-iso.yml; then
-            echo "ERROR: final ISO workflow must not build on pushes" >&2
-            exit 1
-          fi
-          echo "Final ISO is manual-only."
+          grep -q '      - nova-os-native' .github/workflows/build-native-iso.yml
+          grep -Fq 'if: ${{ inputs.final_release == true }}' .github/workflows/build-native-iso.yml
+          echo "Push builds are test artifacts; ISO publication still requires manual approval."
 
   tss-layout:
     name: x86-64 TSS layout and descriptor helpers (host only, no ISO)
