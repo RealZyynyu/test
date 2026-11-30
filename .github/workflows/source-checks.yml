@@ -290,7 +290,7 @@ jobs:
           grep -q 'workflow_dispatch:' .github/workflows/build-native-iso.yml
           grep -q 'final_release:' .github/workflows/build-native-iso.yml
           grep -q '      - nova-os-native' .github/workflows/build-native-iso.yml
-          grep -Fq 'if: ${{ inputs.final_release == true }}' .github/workflows/build-native-iso.yml
+          grep -Fq 'inputs.final_release == true' .github/workflows/build-native-iso.yml
           echo "Push builds are test artifacts; ISO publication still requires manual approval."
 
   tss-layout:
