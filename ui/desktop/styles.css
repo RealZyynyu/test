@@ -29,3 +29,30 @@ html[data-theme=dark] .menubar{background:rgba(29,31,37,.68);color:#f3f3f5;borde
 html[data-theme=dark] .window{border-color:rgba(255,255,255,.13)}
 .titlebar{height:48px;min-height:48px}
 @media(max-width:720px){.dock:has(.dock-app:hover) .dock-app:not(:hover){transform:none}.dock-app:hover{transform:translateY(-5px) scale(1.06)}}
+
+/* Credits app */
+.credits-content{width:min(650px,100%);margin:0 auto;padding:30px 42px 24px;overflow:auto}
+.credits-heading{text-align:center;padding:2px 0 18px}
+.credits-mark{width:54px;height:54px;margin:0 auto 12px;display:grid;place-items:center;border-radius:16px;background:#e8c49c;color:#8e572b;font-size:39px;font-weight:700}
+.credits-heading .eyebrow{margin:0 0 8px;font-size:9px}
+.credits-heading h2{font-size:25px;letter-spacing:-.035em;margin:0 0 7px}
+.credits-heading>.muted{margin:0;font-size:12px}
+.credits-section{border-top:1px solid var(--line);padding:16px 0 13px}
+.credits-section h3{margin:0 0 10px;font-size:12px;font-weight:650}
+.credits-section>p{margin:0;font-size:12px;line-height:1.55}
+.credits-section>p strong,.credits-section>p span{display:block}
+.credits-section>p span,.credits-section small{color:var(--muted);font-size:11px}
+.credit-link{display:flex;align-items:center;gap:12px;padding:10px 9px;margin:2px -9px;border-radius:8px;color:var(--text);text-decoration:none}
+.credit-link:hover{background:var(--selection)}
+.credit-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--surface-solid);border:1px solid var(--line);font-size:16px}
+.credit-link>span:nth-child(2){flex:1;min-width:0}
+.credit-link strong,.credit-link small{display:block}
+.credit-link strong{font-size:12px}
+.credit-link small{font-size:10px;color:var(--muted);margin-top:3px}
+.credit-arrow{color:var(--muted);font-size:14px}
+.copyright-section{padding-bottom:8px}
+.copyright-section small{display:block;line-height:1.5;margin-top:8px}
+.credits-version{text-align:center;color:var(--muted);font-size:10px;margin:12px 0 0}
+.credits-glyph{background:linear-gradient(145deg,#e9e9eb,#b7bac2);color:#4b5059;font-family:Georgia,serif;font-size:30px}
+@media(max-width:720px){.credits-content{padding:22px 24px 18px}}
+@media(max-width:480px){.credits-content{padding:18px 17px 15px}.credits-heading h2{font-size:22px}}
