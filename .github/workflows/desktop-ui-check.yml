@@ -1,0 +1,42 @@
+name: VULPES Desktop UI smoke test
+
+on:
+  push:
+    branches:
+      - nova-os-native
+    paths:
+      - "ui/desktop/**"
+      - ".github/workflows/desktop-ui-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run desktop UI smoke test
+        run: node ui/desktop/tests/smoke.mjs
+      - name: Upload real browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulpes-desktop-ui-screenshots
+          path: artifacts/vulpes-ui/
+          if-no-files-found: warn
