@@ -1390,11 +1390,14 @@ static void keyboard_scancode(uint8_t key){
     if(key==0xE0 || key==0xE1)return;
     if(key&0x80)return;
     int changed=0;
-    if(key==0x01){open_app(0);changed=1;}
+    /* App shortcuts must not leak their key into the newly opened app.
+     * Notes and Terminal use ordinary keys as input, so redraw and return
+     * immediately after changing the active app or desktop theme. */
+    if(key==0x01){open_app(0);redraw();return;}
     if(screen!=2 && screen!=6 && key>=0x02 && key<=0x08){
-        open_app((int)key-0x02);changed=1;
+        open_app((int)key-0x02);redraw();return;
     }
-    if(key==0x14 && screen!=2&&screen!=6){night=!night;changed=1;}
+    if(key==0x14 && screen!=2&&screen!=6){night=!night;redraw();return;}
     if(screen==2 && key!=0x01) {
         if(key==0x0E && note_length>0){note[--note_length]=0;changed=1;}
         else {
