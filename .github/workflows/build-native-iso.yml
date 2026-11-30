@@ -11,7 +11,6 @@ permissions:
   contents: write
 jobs:
   build:
-    if: ${{ inputs.final_release == true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -126,7 +125,20 @@ jobs:
           grep -q NOVA_ATA_PRIMARY_DETECTED nova-os-serial.log
           grep -q NOVA_ATA_READ0_OK nova-os-serial.log
           cat nova-os-serial.log
+      - name: Upload tested ISO and QEMU preview (no release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulpes-os-native-test-build
+          path: |
+            nova-os-native-x86_64.iso
+            nova-os-native-x86_64.iso.sha256
+            nova-os-native-preview.png
+            nova-os-serial.log
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Publish ISO as a private GitHub prerelease
+        if: ${{ inputs.final_release == true }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
