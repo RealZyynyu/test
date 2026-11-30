@@ -316,7 +316,7 @@ static void bar(void){
 static void appicon(int x,int y,int i,int selected){
     static const uint32_t cols[]={0xC8794F,0x477FAF,0xB18B54,0x7568B7,0x647A9E,0x566FAD,0x3D465B};
     int w=58;
-    /* Unified indigo tile language; app glyphs remain individually recognizable. */
+    /* Consistent tile framing; each app keeps its own recognizable glyph. */
     roundrect(x+2,y+5,w,w,14,night?0x141A30:0x8995B3);
     roundrect(x,y,w,w,14,night?0x343B62:0xD8E0F0);
     roundrect(x+1,y+1,w-2,w-2,13,cols[i]);
@@ -400,7 +400,7 @@ static void window_draw(void){
     // Sidebar: grouped app shortcuts plus the real in-memory location.
     text(175,155,"FAVORITES",1,night?0x9DACCA:0x929BAB);
     const char *nav[]={"WELCOME","FINDER","NOTES","ARCADE","SETTINGS","ABOUT"};
-    static const uint32_t hue[]={0x7F9FE6,0x57A8F1,0xE9B85A,0x9788E6,0x94ABC7,0x7A95C6};
+    static const uint32_t hue[]={0xC8794F,0x78909A,0xC5A06A,0x7F9B83,0x8B8F91,0xA56F58};
     for(int i=0;i<6;i++){
         int y=181+i*57;
         if(screen==i)roundrect(164,y-7,193,39,9,night?0x4B5975:0xD0D6E3);
