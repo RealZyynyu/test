@@ -18,7 +18,12 @@ class TestNativeSafetyDefaults(unittest.TestCase):
         workflow = self.text(".github/workflows/build-native-iso.yml")
         trigger_block = workflow.split("on:", 1)[1].split("permissions:", 1)[0]
         trigger_names = re.findall(r"(?m)^  ([A-Za-z_][A-Za-z0-9_-]*):\s*$", trigger_block)
-        self.assertEqual(trigger_names, ["workflow_dispatch"])
+        # Pushes build a test ISO only; prerelease publication stays manual.
+        self.assertEqual(trigger_names, ["push", "workflow_dispatch"])
+        self.assertIn(
+            "push:\\n    branches:\\n      - nova-os-native\\n  workflow_dispatch:",
+            trigger_block,
+        )
         self.assertIn("final_release:", workflow)
         self.assertRegex(workflow, r"(?m)^        required:\s*true\s*$")
         self.assertRegex(workflow, r"(?m)^        type:\s*boolean\s*$")
