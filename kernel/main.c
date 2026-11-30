@@ -160,7 +160,7 @@ static void number(int x,int y,unsigned int n,int scale,uint32_t c){
 }
 
 static int night=0;
-static char note[74]="HELLO FROM NOVA!";
+static char note[74]="HELLO FROM VULPES!";
 static unsigned int note_length=16;
 static const char *apps[]={"WELCOME","FINDER","NOTES","ARCADE","SETTINGS","ABOUT","TERMINAL"};
 static int window_visible=1, file_open=-1, finder_page=0;
@@ -187,7 +187,7 @@ static struct nova_gdtr nova_kernel_gdtr;
 
 static char shell_input[64]="";
 static unsigned shell_len=0;
-static char shell_output[3][100]={"NOVA SHELL 0.8","HELP FOR AVAILABLE COMMANDS",""};
+static char shell_output[3][100]={"VULPES SHELL 0.8","HELP FOR AVAILABLE COMMANDS",""};
 
 
 static void circle(int cx,int cy,int rx,int ry,uint32_t color) {
@@ -289,13 +289,13 @@ static void shadow(int x,int y,int w,int h,int rad){
         roundrect(x-i/2,y+i/2,w+i,h+i,rad+i/2,night?0x233052:0x5B658D);
 }
 static void bar(void){
-    /* Compact macOS-inspired menu bar with a distinct NOVA identity. */
+    /* Compact macOS-inspired menu bar with VULPES identity. */
     alpha_rect(0,0,1280,36,night?0x101426:0xFFFFFF,night?226:208);
     rect(0,36,1280,1,night?0x3B4268:0xDDE3F0);
     roundrect(20,6,24,24,8,night?0x7465C8:0x526FC0);
     circle(32,18,8,8,0xE8E9FF);
-    text(27,12,"N",2,0x514B91);
-    text(54,13,"NOVA",2,night?0xF0F1FF:0x283858);
+    text(27,12,"V",2,0x514B91);
+    text(54,13,"VULPES",2,night?0xF0F1FF:0x283858);
     rect(111,10,1,17,night?0x4A5277:0xDCE2EF);
     text(127,13,screen==1?"Finder":apps[screen],2,night?0xD5DDF6:0x53627E);
     text(236,16,"File     Edit     View     Go     Window     Help",1,night?0xBFC9E5:0x53627E);
@@ -488,13 +488,13 @@ static void app_content(void){
         roundrect(395,272,670,131,19,night?0x39547E:0xDBE9FC);
         roundrect(418,294,65,65,14,0x6090E6);
         circle(450,325,21,21,0xE8F2FF);
-        text(443,314,"N",3,0x648ECA);
-        text(507,299,"NOVA OS",3,night?0xFFFFFF:0x2D4F9A);
+        text(443,314,"V",3,0x648ECA);
+        text(507,299,"VULPES OS",3,night?0xFFFFFF:0x2D4F9A);
         text(510,354,"Simple desktop. Safety first. Gaming later.",1,night?0xD2DFF9:0x637BA4);
         roundrect(396,421,321,139,16,pale);
         roundrect(736,421,329,139,16,pale);
         text(420,446,"Finder",2,fg);
-        text(420,483,"Explore NOVA's desktop.",1,secondary);
+        text(420,483,"Explore the VULPES desktop.",1,secondary);
         text(420,507,"Press 2 to open.",1,secondary);
         text(759,446,"Arcade",2,fg);
         text(759,483,"Collect the golden tile.",1,secondary);
@@ -528,7 +528,7 @@ static void app_content(void){
         number(462,607,(unsigned int)score,2,night?0xF4D38A:0x5275B9);
     }else if(screen==4){
         text(399,192,"SYSTEM SETTINGS",2,fg);
-        text(400,233,"Customize the way NOVA looks.",1,secondary);
+        text(400,233,"Customize the way VULPES looks.",1,secondary);
         roundrect(396,264,672,327,17,pale);
         text(419,290,"APPEARANCE",2,fg);
         roundrect(423,336,297,172,14,night?0x252F49:0xE2EDFC);
@@ -547,16 +547,16 @@ static void app_content(void){
         text(421,551,night?"CURRENT: DARK MODE":"CURRENT: LIGHT MODE",1,fg);
         text(421,575,"Press T or select a preview to switch.",1,secondary);
     }else if(screen==5){
-        text(398,191,"ABOUT THIS NOVA",2,fg);
-        text(399,230,"NOVA OS 0.1  -  INDEPENDENT OS PROJECT",1,secondary);
+        text(398,191,"ABOUT VULPES OS",2,fg);
+        text(399,230,"VULPES OS 0.1  -  INDEPENDENT OS PROJECT",1,secondary);
         roundrect(396,260,673,327,17,pale);
         roundrect(422,293,74,74,17,0x5B8BE0);
         circle(459,330,24,24,0xE5F0FE);
-        text(449,318,"N",4,0x5787CB);
-        text(519,297,"NOVA OS",3,fg);
+        text(449,318,"V",4,0x5787CB);
+        text(519,297,"VULPES OS",3,fg);
         text(522,352,"NATIVE DEVELOPMENT  -  X86-64",1,secondary);
         rect(423,403,613,1,night?0x53617B:0xD6DEED);
-        text(423,430,"KERNEL         NOVA NATIVE",1,fg);
+        text(423,430,"KERNEL         VULPES NATIVE",1,fg);
         text(423,457,"SECURITY       IN DEVELOPMENT",1,fg);
         text(423,484,"GAMING         ARCADE ONLY",1,fg);
         text(423,511,"INPUT          KEYBOARD + PS2 MOUSE",1,fg);
@@ -574,7 +574,7 @@ static void app_content(void){
         text(402,192,"TERMINAL",3,fg);
         text(402,236,"A tiny command interpreter running in kernel mode.",1,secondary);
         roundrect(398,262,668,324,15,night?0x101823:0x202C40);
-        text(416,283,"NOVA NATIVE TERMINAL 0.5",1,0x7DE2AB);
+        text(416,283,"VULPES NATIVE TERMINAL 0.5",1,0x7DE2AB);
         text(417,337,shell_output[0],1,0xE3EDF9);
         text(417,375,shell_output[1],1,0xE3EDF9);
         text(417,413,shell_output[2],1,0xE3EDF9);
@@ -992,7 +992,7 @@ static void shell_execute(void){
         }
         shell_result(list);
     }
-    else if(nova_file_equal(shell_input,"UNAME"))shell_result("NOVA-OS NATIVE DEVELOPMENT X86_64");
+    else if(nova_file_equal(shell_input,"UNAME"))shell_result("VULPES-OS NATIVE DEVELOPMENT X86_64");
     else if(nova_file_equal(shell_input,"TICKS"))
         nova_show_metric("TIMER IRQ HANDLER CALLS ",nova_timer_ticks,NULL,0);
     else if(nova_file_equal(shell_input,"MEM"))
